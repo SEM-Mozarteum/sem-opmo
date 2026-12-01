@@ -26,13 +26,14 @@ expressive.
 ;;; Second movement, Andante con moto, "Death and the Maiden"
 ;;; Measures 1 to 32
 
-;; import of the score
-;; Preview with cmd-2
-(setf 
- material
- (musicxml-to-omn
-  ;; musicxml file of the score
-  "~/Documents/code/github/sem-opmo/19-Pieces/Antik/schubert-D810-2.musicxml"))
+
+
+;; Path to the musicxml file of the score
+(setf score-path
+      (workspace-file "21-Pieces/Bornhoeft-Antik/schubert-D810-2.musicxml"))
+
+;; Import of the score. Preview with cmd-2
+(setf material (musicxml-to-omn score-path))
 
 ;; string quartet instruments
 (setf instruments '(violin viola violoncello contrabass))

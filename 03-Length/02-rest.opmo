@@ -55,9 +55,7 @@ rests in OM are represented as negativ lengths
 (list rhy (length-invert rhy))
 
 ;; difference between inverse and reverse rhythm
-(list rhy
-      rhy-inv
-      (reverse rhy))
+(list rhy rhy-inv (reverse rhy))
 
 ;;; ------------------------------------------------------
 
@@ -76,13 +74,13 @@ rests in OM are represented as negativ lengths
 (gen-loop 5 (length-weight len1 :weight '(3 1))
           :seed 123)
 
-; -----------------------------------------------------------
+; --------------------------------------------------------
 ; Exercise: 
-; Make a list of 5 diefferent durations and take 12 random
+; Make a list of 5 different durations and take 12 random
 ; samples out of it and set it to a variable. 
-; Make 3 versions with a relastion of notes and rests 
-; <, = and >.
-; -----------------------------------------------------------
+; Make 3 versions with a weighted distribution of notes 
+; and rests <, = and >.
+; --------------------------------------------------------
 
 ;;; length-staccato
 
@@ -112,19 +110,19 @@ rests in OM are represented as negativ lengths
 ;; see difference with cmd-2
 (list rhy2 (length-legato rhy2))
 
-; -----------------------------------------------------------
+; --------------------------------------------------------
 ; Exercise: 
 ; Make a list of 24 lengths and rests with length-weight.
 ; Create a staccato and a legato version of it and combine
 ; them in a list. Compare both voices with cmd(ctrl)-2
-; -----------------------------------------------------------
+; --------------------------------------------------------
 
 ;;; length-align
 
 ;; LENGTH-ALIGN is used to align a series of length lists 
 ;; with one another.
-;; Set more than one variable at once with setf as below:
 
+;; Set more than one variable at once with setf as below:
 (setf v1 '(q h e. s q h e. s) ; 8/4
       v2 '(q h e. q h) ; 27/16
       va '(-e -s e s = = -e -s e s = = -e -s e s = =) ; 6/4
@@ -137,7 +135,10 @@ rests in OM are represented as negativ lengths
 
 ;; Align all these lists by adding rests ('r) to the end ('e)
 ;; View with cmd-2 (opt-2 on Windows)
-(length-align strqt :type 'r :position 'e)
+(setf aligned (length-align strqt :type 'r :position 'e))
+
+;; compare the lengths
+(get-span aligned)
 
 ;; Align all these lists by adding rests ('r) 
 ;; to the start ('s)
@@ -179,10 +180,3 @@ rests in OM are represented as negativ lengths
 ; canon with the proportions 1:2:3. List all voices and
 ; preview with cmd(ctrl)-2
 ; -----------------------------------------------------------
-
-
-
-
-
-
-

@@ -1,0 +1,77 @@
+;;; VOICE 1
+
+; -----------------------------------------------------------
+; Exercise: 
+; Create a twelve-tone row.
+; Create a list of durations spanned to the pitches.
+; Combine the 2 parameters in make-omn an set it to mat1.
+; -----------------------------------------------------------
+
+;; First we create a twelve-tone row
+;; and assign it to a variable:
+(setf twelve-tone-row (rnd-row :seed 127))
+
+(setf note-mat1 (integer-to-pitch twelve-tone-row))
+
+;;; PITCH => DURATION
+
+;; Then we create a list of durations spanned to the pitches:
+(setf dur-mat1 
+      (rnd-order
+       (span twelve-tone-row '(1/16 1/4 -1/4 1/8))
+       :seed 234))
+
+;; Compare (length note-mat) /= (length dur-mat)
+;; because of rests
+
+;; (identical to "note-mat" and "dur-mat"
+(setf mat1 
+      (make-omn
+       :pitch note-mat1
+       :length dur-mat1))
+
+;;; VOICE 2
+
+; -----------------------------------------------------------
+; Exercise: 
+; Make a second voice by transposing the inverted 
+; twelve-tone row from voice 1 eleven semitones down.
+; Make new durations by random ordering the durations from
+; voice 1. Combine the parameters and set it to mat2.
+; -----------------------------------------------------------
+
+;; inversion of the twelve-tone row 
+;; transposed 11 semitones down
+(setf note-mat2 
+      (pitch-transpose -11 
+                       (integer-to-pitch 
+                        (interval-invert twelve-tone-row))))
+
+;; new durations by random ordering the original dur-mat
+(setf dur-mat2 (rnd-order dur-mat1 :seed 123))
+
+(setf mat2
+      (make-omn
+       :pitch note-mat2
+       :length dur-mat2))
+
+
+;;; 2 new VOICES derived from the first 2 voices
+
+; -----------------------------------------------------------
+; Exercise: 
+; 1. Random order mat1 and set it to mat3
+; 2. Transpose mat2 by 6 semitones up, reverse it and
+; set it to mat4
+; -----------------------------------------------------------
+
+;;; VOICE 3
+
+;; just a new random order of mat1
+(setf mat3 (rnd-order mat1 :seed 34))
+
+;;; VOICE 4
+
+;; transposed and reversed version of mat2
+(setf mat4 (pitch-transpose 6
+            (gen-retrograde mat2)))

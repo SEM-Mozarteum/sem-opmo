@@ -26,67 +26,24 @@ Hierarchy of a score in Opusmodus:
  )
 |#
 
-;;; PITCH
+;;; VOICE 1
 
-;; First we create a twelve-tone row
-(setf twelve-tone-row (rnd-row :seed 127))
+; -----------------------------------------------------------
+; Exercise: 
+; Create a twelve-tone row.
+; Create a list of durations spanned to the pitches.
+; Combine the 2 parameters in make-omn an set it to mat1.
+; -----------------------------------------------------------
 
-;; and assign it to a variable:
-(setf note-mat1 (integer-to-pitch
-                twelve-tone-row))
+;;; VOICE 2
 
-;;; PITCH => DURATION
-
-;; Then we create a list of durations spanned to the pitches:
-(setf dur-mat1 
-      (rnd-order
-       (span note-mat1 '(1/16 1/4 -1/4 1/8))
-       :seed 234))
-
-;; Compare (length note-mat) /= (length dur-mat)
-;; because of rests
-
-;;; VOICE
-;;; 2 musical voices derived from "note-mat"
-
-;; VOICE 1
-
-;; (identical to "note-mat" and "dur-mat"
-(setf mat1 
-      (make-omn
-       :pitch note-mat1
-       :length dur-mat1))
-
-#!
-;; Its possible to make the omn in one:
-(setf mat1a
-      (make-omn
-       :pitch (rnd-row :type :pitch)
-       ; the :pitch keyword forces the output to pitches
-       :length 
-       (rnd-order
-        '(1/16 1/8 -1/4 1/4))
-       :span :pitch))
-;; the disadvantage is that 'mat1a' has to be disassembled
-;; before specific contents of it can be reused
-!#
-
-;; VOICE 2
-
-;; inversion of the twelve-tone row 
-;; transposed 11 semitones down
-(setf note-mat2 
-      (pitch-transpose -11 
-                       (integer-to-pitch 
-                        (interval-invert twelve-tone-row))))
-
-;; new durations by random ordering the original dur-mat
-(setf dur-mat2 (rnd-order dur-mat1 :seed 123))
-
-(setf mat2
-      (make-omn
-       :pitch note-mat2
-       :length dur-mat2))
+; -----------------------------------------------------------
+; Exercise: 
+; Make a second voice by transposing the inverted 
+; twelve-tone row from voice 1 eleven semitones down.
+; Make new durations by random ordering the durations from
+; voice 1. Combine the parameters and set it to mat2.
+; -----------------------------------------------------------
 
 ;;; PREVIEW SCORE
 
@@ -97,9 +54,9 @@ representation of the intended notation. The PS function
 name stands for ‘Preview Score’ or ‘Preview Snippet’.
 In the following examples we use the default instrument-set 
 library, defined in the ‘GM Instrument Set.lisp’ file, which 
-you will find in the Library panel. How to create your own 
-instrument-set library, you will find in the 
-DEF-INSTRUMENT-SET document.
+you will find in the Library panel. 
+How to create your own instrument-set library, 
+you will find in the DEF-INSTRUMENT-SET document.
 |#
 
 (ps 'gm
@@ -109,10 +66,11 @@ DEF-INSTRUMENT-SET document.
 ;;; SCORE
 
 #|
-The function DEF-SCORE defines a SCORE comparable to a notation 
-program with Title, Subtitle, Composer, Copyright, etc. 
-This SCORE is in MUSIC-XML format and can be used in every 
-compatible notation program like MuseScore, Sibelius and Dorico.
+The function DEF-SCORE defines a SCORE comparable to a 
+notation program with Title, Subtitle, Composer, 
+Copyright, etc. This SCORE is in MUSIC-XML format and 
+can be used in every compatible notation program like 
+MuseScore, Sibelius and Dorico.
 The DEF-SCORE instance DEFAULT options must have at least 
 the :key-signature, :time-signature and :tempo values.
 |#
@@ -122,7 +80,7 @@ the :key-signature, :time-signature and :tempo values.
     (:key-signature 'chromatic
      :time-signature '(2 4)
      :tempo 60
-     :layout 
+     :layout ; Layout of the systems in the score
      (piano-layout 'piano-rh 'piano-lh))
   
   (piano-rh ; name of the system
@@ -131,28 +89,24 @@ the :key-signature, :time-signature and :tempo values.
   (piano-lh
    :omn mat2)) ; material 2
 
-;; display the score
+;; display the score (or use cmd-1
 (display-musicxml 'piano-score)
 
-;; display the score in midi-editor and play
+;; display the score in midi-editor (or use cmd-2
 (display-midi 'piano-score)
 
 ;;; ---------------------------------------------------------
 
 ;;; 2 new VOICES derived from the first 2 voices
 
-;; VOICE 3
+; -----------------------------------------------------------
+; Exercise: 
+; 1. Random order mat1 and set it to mat3.
+; 2. Transpose mat2 by 6 semitones up, reverse it and
+; set it to mat4.
+; -----------------------------------------------------------
 
-;; just a new random order of mat1
-(setf mat3 (rnd-order mat1 :seed 34))
-
-;; VOICE 4
-
-;; transposed and reversed version of mat2
-(setf mat4 (pitch-transpose 6
-            (gen-retrograde mat2)))
-
-;; Concatenating voices
+;;; Concatenating voices
 
 ;; append two materials in one voice
 (setf voice1 (list mat1 mat3 mat1))
@@ -164,13 +118,11 @@ the :key-signature, :time-signature and :tempo values.
                        (rnd-order voice1 :seed 123))) 
 (setf voice4 
       (pitch-transpose 6
-                       (rnd-order voice1 :seed 234)))
-
-;; (setf strqt (list voice1 voice2 voice3 voice4))
+                       (rnd-order voice2 :seed 234)))
 
 ;;; PARTS
 
-;; To merge 2 voices in one part use merge-voices
+;; To merge 2 voices in one part (system) use merge-voices
 (setf part1 (merge-voices voice1 voice3))
 (setf part2 (merge-voices voice2 voice4))
 
@@ -178,7 +130,7 @@ the :key-signature, :time-signature and :tempo values.
 
 (def-score duet ; name of the score
     (:title "Duet"
-     :composer "Achim Bornhoeft"
+     :composer "Justin Case"
      :key-signature 'chromatic
      :time-signature '(3 4)
      :tempo 80
@@ -190,8 +142,8 @@ the :key-signature, :time-signature and :tempo values.
   ;; in documentation.
           
   (vibra ; name of the system
-   :omn part1
-   :channel 1
+   :omn part1 ; omn
+   :channel 1 ; midi channel
    :sound 'gm ; midi system
    :program 'vibraphone) ; instrument
   
@@ -199,8 +151,7 @@ the :key-signature, :time-signature and :tempo values.
    :omn part2
    :channel 2
    :sound 'gm
-   :program 'acoustic-grand-piano)
-  ) 
+   :program 'acoustic-grand-piano)) 
 
 ;; display the notation
 (display-musicxml 'duet)
@@ -249,11 +200,13 @@ list of time-signature measures.
 (setf omn1 '(-q q c5 p eb4 h gb4 q gb5 p a4 f
                 c5 q c6 p eb5 gb5 q gb6 p a5 c6))
 
-;; set omn to one time-signature
+;; set omn to one time-signature (numerator, denominator)
 (omn-to-time-signature omn1 '(3 4))
 
-;; set omn to several time-signatures
-(omn-to-time-signature omn1 '((1 4 1) (4 4 1) (2 4 1) (4 4)))
+;; set omn to several time-signatures:
+;; numerator, denominator, number of measures
+(omn-to-time-signature omn1 '((1 4 1) (4 4 1) (2 4 1) 
+                              (4 4 1) (3 4 1)))
 
 ;;; ---------------------------------------------------------
 
@@ -270,7 +223,6 @@ a piece. This provides the information required by the
 |#
 
 (setf tempos (make-tempo temps time-sig :type :bars))
-; => ((98 :bars 1) (60 1) (79 1) (109 1))
 
 (def-score time-signature
 	         (:title "Score"
@@ -279,4 +231,3 @@ a piece. This provides the information required by the
 	          :tempo tempos)
 (inst1
  :omn mat1))
-

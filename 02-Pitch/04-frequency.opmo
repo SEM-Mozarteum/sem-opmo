@@ -93,10 +93,6 @@ b4- b4-.. bb4. bb4- a4. a4)
 ;; manually at the beginning of the pitches lists.
 (list (cons 'q pitches) (cons 'q pitches1))
 
-;;; ---------------------------------------------------------
-;;; START HERE ON 19.11.2026
-;;; ---------------------------------------------------------
-
 ; -----------------------------------------------------------
 ; Exercise: 
 ; Create a list of 24 microtones between 300 and 500 hz 

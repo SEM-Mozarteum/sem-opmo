@@ -42,15 +42,20 @@ Instrument Layout Presets (layout-presets.pdf)
                ;; group of instruments surrounded by one
                ;; bracket with common continuous bar line
                (flute-layout 'flute
-                             :name "Flute" :abbr "Fl")
+                             :name "Flute" 
+                             :abbr "Fl")
                (clarinet-layout 'clarinet
-                                :name "Clarinet" :abbr "Cl")
+                                :name "Clarinet" 
+                                :abbr "Cl")
                (violin-layout 'violin
-                              :name "Violin" :abbr "Vn")
+                              :name "Violin" 
+                              :abbr "Vn")
                (violoncello-layout 'violoncello
-                                   :name "Violoncello" :abbr "Vc"))
+                                   :name "Violoncello" 
+                                   :abbr "Vc"))
               (piano-layout 'piano-rh 'piano-lh
-                            :name "Piano" :abbr "Pno")))
+                            :name "Piano" 
+                            :abbr "Pno")))
   
   (flute
    :omn flute
@@ -316,8 +321,9 @@ Instrument Layout Presets (layout-presets.pdf)
      :composer "Composer"
      :copyright "Copyright © "
      :key-signature 'chromatic
-     :time-signature '((3 4 1) (7 8 1) (4 4 2) (9 8 1) (5 4 1))
-     ;; different time-signatures per measure(s): nominator, 
+     :time-signature '((3 4 1) (7 8 1) (4 4 2) 
+                       (9 8 1) (5 4 1))
+     ;; different time-signatures per measure(s): numerator, 
      ;; denominator, number of bars
      :tempo 100
      :layout (list

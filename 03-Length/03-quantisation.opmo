@@ -17,6 +17,7 @@ keyword in many functions directly.
 
 ;;; ---------------------------------------------------------
 
+;;; Length quantize
 #|
 The quantize function analyses duration values and returns 
 the closest notatable rhythmic grouping according to the 
@@ -37,11 +38,42 @@ durations, ratios and OMN sequences.
       ;; Quantization additionally to triplets
       (setf quant12 (quantize numb '(1 2 3 4))))
 
-;; Ratios may be used directly as input.
-(setf rnd-ratios 
-      (rnd-sample 10 '(1/8 1/16 1/20 1/24 1/28) :seed 123))
+(setf rnd-ratios
+      (flatten
+       (gen-loop 
+        24 ; evaluate 24 times
+        (gen-length ; create one length
+         (rnd-pick '(1 2 3 4)) ; random numerators 
+         (rnd-pick '(4 8 12 16 20))) ; random denominators
+        :seed 1234)))
 
-;; Compare with cmd-2
+;; Compare different quantisations with cmd-2
 (list
- (quantize rnd-ratios '(1 2 3 4 5 7))
- (quantize rnd-ratios '(1 2 3 4 6)))
+ (quantize rnd-ratios '(1 2 3 4 5 6 7 8))
+ (quantize rnd-ratios '(1 2 3 4 5 6 7))
+ (quantize rnd-ratios '(1 2 3 4 5 6))
+ (quantize rnd-ratios '(1 2 3 4 5))
+ (quantize rnd-ratios '(1 2 3 4))
+ (quantize rnd-ratios '(1 2 3))
+ (quantize rnd-ratios '(1 2)))
+
+;;; ---------------------------------------------------------
+
+;;; Pitch quantize
+
+;; There are several functions which have quantize 
+;; as a keybord for pitch quantization
+
+(hertz-to-pitch  (rndn 20 200 400) :quantize 1/2)
+
+(vector-to-pitch '(g3 g5) (gen-noise 10) :quantize 1/4)
+
+(pitch-stretch '(c3 g3 c4 e4 g4) 1.2 :quantize 1/8)
+
+;;; Example with different stretches
+
+(setf stretch
+      (chordize
+      (loop for i in (gen-transition 2 1 10 1)
+            collect (pitch-stretch '(c3 g3 c4 e4 g4) 
+                                   i :quantize 1/8))))

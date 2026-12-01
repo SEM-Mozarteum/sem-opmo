@@ -45,13 +45,12 @@ everything with softness.
 ;;; Second movement, Andante con moto, "Death and the Maiden"
 ;;; Measures 1 to 32
 
-;; import of the score
-;; Preview with cmd-2
-(setf 
- material
- (musicxml-to-omn
-  ;; musicxml file of the score
-  "~/Documents/code/github/sem-opmo/19-Pieces/Antik/schubert-D810-2.musicxml"))
+;; Path to the musicxml file of the score
+(setf score-path
+      (workspace-file "21-Pieces/Bornhoeft-Antik/schubert-D810-2.musicxml"))
+
+;; Import of the score. Preview with cmd-2
+(setf material (musicxml-to-omn score-path))
 
 ;; string quartet instruments
 (setf instruments '(violin violin viola violoncello))
@@ -65,11 +64,9 @@ everything with softness.
                     collect (integer-to-pitch j))))
 
 #|
-scan each voice with all the pitches of the according instrument 
-(ambitus-filter)
-
-collect all equal pitches, remove the rests between them and fill 
-the gaps by lengthen the durations (length-legato)
+Scan each voice with all the pitches of the according instrument 
+(ambitus-filter) and collect all equal pitches, remove the rests 
+between them and fill the gaps by lengthen the durations (length-legato)
 |#
 
 (setf new-material
@@ -87,6 +84,18 @@ the gaps by lengthen the durations (length-legato)
                         ;; collect only when its not a list of one
                         ;; element (-32): one 32 measure rest
                       collect j)))
+
+;;; TEST ;;;
+;;; ---------------------------------------------------------
+(loop for i in 
+        (reverse all-pitches-voices) ; high to low
+      collect
+        (length-legato ; extend durs over rests
+         (ambitus-filter ; filter
+          (list 'c4 'c4) ; only one pitch
+          (butlast (flatten (second material))))))
+;;; ---------------------------------------------------------
+
 
 ;; number of instruments (= different pitches) per voice
 ;; to prepare the def-score with the correct number of instruments

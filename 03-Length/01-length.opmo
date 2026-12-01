@@ -182,9 +182,10 @@ using the loop macro (see chapter 05-iteration)
 '(q e4 e4 f4 g4 g4 f4 e4 d4 c4 c4 d4 e4 q. e4 e d4 h d4))
 
 (setf trans
-      (loop for j in (gen-transition 0 0.1 8 1) collect 
+      (loop for j in (gen-transition 0 0.3 8 1) collect 
         (quantum beethoven-ode 
                  :fraction j 
+                 :quantize '(1 2 4)
                  :seed 123)))
 
 ;;; get-span
@@ -203,9 +204,8 @@ using the loop macro (see chapter 05-iteration)
 (setf trans-fit
       (loop with span-val = length-max-voice
             for i in trans
-            collect (quantize 
-                     (fit-to-span span-val i)
-                     '(1 2 3 4))))
+            collect (fit-to-span span-val i)))
+                     
 ;; (get-span trans-fit) => (5 5 5 5 5 5 5 5) 
 
 ;;; omn-to-measure
