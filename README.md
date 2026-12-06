@@ -7,7 +7,7 @@ at the Studio for Electronic Music at the Mozarteum, Salzburg, Austria.
 ## Installation / Usage (Mac & Windows)
 
 1. Download the ZIP archive of this tutorial.<br> 
-Copy → Download ZIP or [https://github.com/SEM-Mozarteum/sem-meko/zipball/master](https://github.com/SEM-Mozarteum/sem-meko/zipball/master) and unpack it.
+Copy → Download ZIP or [https://github.com/SEM-Mozarteum/sem-opmo/zipball/master](https://github.com/SEM-Mozarteum/sem-opmo/zipball/master) and unpack it.
 
 2. Copy the content in the Folder /Opusmodus/Documents in your home directory.
 
