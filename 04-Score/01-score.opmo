@@ -28,21 +28,59 @@ Hierarchy of a score in Opusmodus:
 
 ;;; VOICE 1
 
+;; First we create a twelve-tone row
+;; and assign it to a variable:
+(setf twelve-tone-row (rnd-row :seed 127))
+
+(setf note-mat1 (integer-to-pitch twelve-tone-row))
+
+;;; PITCH => DURATION
+
+;; Then we create a list of durations spanned to the pitches:
+(setf dur-mat1 
+      (rnd-order
+       (span note-mat1 '(1/16 1/4 -1/4 1/8))
+       :seed 234))
+
+(setf mat1 
+      (make-omn
+       :pitch note-mat1
+       :length dur-mat1))
+
 ; -----------------------------------------------------------
 ; Exercise: 
-; Create a twelve-tone row.
-; Create a list of durations spanned to the pitches.
+; Create a melody of 24 pitches randomly.
+; Create a list of random durations and rests.
 ; Combine the 2 parameters in make-omn an set it to mat1.
 ; -----------------------------------------------------------
 
 ;;; VOICE 2
 
+;; Inversion of the twelve-tone row 
+;; transposed 11 semitones down
+(setf note-mat2 
+      (pitch-transpose -11 
+                       (integer-to-pitch 
+                        (interval-invert twelve-tone-row))))
+
+;; Alternative solution
+(setf note-mat2 
+      (pitch-transpose -11 (pitch-invert note-mat1)))
+                       
+;; New durations by random ordering the original dur-mat
+(setf dur-mat2 (rnd-order dur-mat1 :seed 123))
+
+(setf mat2
+      (make-omn
+       :pitch note-mat2
+       :length dur-mat2))
+
 ; -----------------------------------------------------------
 ; Exercise: 
-; Make a second voice by transposing the inverted 
-; twelve-tone row from voice 1 eleven semitones down.
-; Make new durations by random ordering the durations from
-; voice 1. Combine the parameters and set it to mat2.
+; Make a second voice by transposing the reversed melody
+; from voice 1 ten semitones down.
+; Reverse  the durations from voice 1. 
+; Combine the parameters and set it to mat2.
 ; -----------------------------------------------------------
 
 ;;; PREVIEW SCORE
@@ -73,6 +111,9 @@ can be used in every compatible notation program like
 MuseScore, Sibelius and Dorico.
 The DEF-SCORE instance DEFAULT options must have at least 
 the :key-signature, :time-signature and :tempo values.
+The list(s) following :layout includes the layout
+of the individual parts in the score. (See "layout" and 
+"layout-presets" in documentation.)
 |#
 
 (def-score piano-score ; name of the score
@@ -80,7 +121,7 @@ the :key-signature, :time-signature and :tempo values.
     (:key-signature 'chromatic
      :time-signature '(2 4)
      :tempo 60
-     :layout ; Layout of the systems in the score
+     :layout ; Layout of the parts in the score
      (piano-layout 'piano-rh 'piano-lh))
   
   (piano-rh ; name of the system
@@ -99,10 +140,21 @@ the :key-signature, :time-signature and :tempo values.
 
 ;;; 2 new VOICES derived from the first 2 voices
 
+;;; VOICE 3
+
+;; just a new random order of mat1
+(setf mat3 (rnd-order mat1 :seed 34))
+
+;;; VOICE 4
+
+;; transposed and reversed version of mat2
+(setf mat4 (pitch-transpose 6
+            (gen-retrograde mat2)))
+
 ; -----------------------------------------------------------
 ; Exercise: 
 ; 1. Random order mat1 and set it to mat3.
-; 2. Transpose mat2 by 6 semitones up, reverse it and
+; 2. Transpose mat2 by 7 semitones up, reverse it and
 ; set it to mat4.
 ; -----------------------------------------------------------
 
@@ -137,9 +189,6 @@ the :key-signature, :time-signature and :tempo values.
      :layout (list
               (vibraphone-single-layout 'vibra)
               (piano-single-layout 'piano))) 
-
-  ;; Look for "Layout" and "Instrument-Layout-Presets" 
-  ;; in documentation.
           
   (vibra ; name of the system
    :omn part1 ; omn
@@ -167,6 +216,10 @@ the :key-signature, :time-signature and :tempo values.
 (defparameter *default-notation-editor* "MuseScore 4.app")
 
 (musicxml-to-editor)
+
+;;; ---------------------------------------------------------
+;;; START HERE ON 9.12.2026
+;;; ---------------------------------------------------------
 
 ;;; ---------------------------------------------------------
 
