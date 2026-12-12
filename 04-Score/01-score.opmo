@@ -131,10 +131,14 @@ of the individual parts in the score. (See "layout" and
    :omn mat2)) ; material 2
 
 ;; display the score (or use cmd-1
-(display-musicxml 'piano-score)
+;; (display-musicxml 'piano-score)
 
 ;; display the score in midi-editor (or use cmd-2
-(display-midi 'piano-score)
+;; (display-midi 'piano-score)
+
+;; display the notation in midi-player 
+;; not starting automatically
+;; (display-midi 'duet :auto-play nil)
 
 ;;; ---------------------------------------------------------
 
@@ -166,10 +170,10 @@ of the individual parts in the score. (See "layout" and
 
 ;; voices as transpositions of other voices
 (setf voice3 
-      (pitch-transpose -6 
+      (pitch-transpose -8 
                        (rnd-order voice1 :seed 123))) 
 (setf voice4 
-      (pitch-transpose 6
+      (pitch-transpose 8
                        (rnd-order voice2 :seed 234)))
 
 ;;; PARTS
@@ -202,42 +206,33 @@ of the individual parts in the score. (See "layout" and
    :sound 'gm
    :program 'acoustic-grand-piano)) 
 
-;; display the notation
-(display-musicxml 'duet)
 
-;; play the score in the midi player
-(display-midi 'duet)
-
-;; display the notation in midi-player 
-;; not starting automatically
-(display-midi 'duet :auto-play nil)
-
-;; (defparameter *default-notation-editor* "Sibelius.app")
 (defparameter *default-notation-editor* "MuseScore 4.app")
+;; (defparameter *default-notation-editor* "Dorico 6.app")
+;; (defparameter *default-notation-editor* "Sibelius.app") 
 
+;; Export to editor
 (musicxml-to-editor)
 
 ;;; ---------------------------------------------------------
-;;; START HERE ON 9.12.2026
-;;; ---------------------------------------------------------
-
+;;; START HERE ON 17.12.2026
 ;;; ---------------------------------------------------------
 
 ;;; TIME-SIGNATURE
 
 ;; lengths for 5 measures
 (setf lengths 
-      '((1/4 1/8 1/4) 
-        (1/4 1/4 1/4) 
-        (1/4 1/4 1/8 1/4) 
-        (1/8 1/8 1/8 1/8) 
-        (1/8 1/4 1/8)))
+      '((1/4 1/4) 
+        (1/8 1/4 1/4 1/16 1/4 -1/16)
+        (-3/16 1/4 1/16)
+        (1/8 1/8 1/8 -1/8)
+        (-1/8 1/16 1/16)))
 
 ;; Get the time signatures from the lengths
 ;; suitable for using in def-score
 (setf time-sig (get-time-signature lengths))
 
-;; Calculate the length for each time signature
+;; Calculate the overall length for each time signature
 (time-signature-length time-sig)
 
 ;;; ---------------------------------------------------------
@@ -266,6 +261,7 @@ list of time-signature measures.
 ;;; TEMPO
 
 ;; Calculates random tempos for each time signature change
+;; Each time signature gets its own tempo
 (setf temps (rndn (length time-sig) 40 120 :seed 321))
 
 #|

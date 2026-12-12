@@ -44,20 +44,22 @@ https://gigamonkeys.com/book/loop-for-black-belts.html
 (loop for midinote from 60 to 72 collect midinote)
 (midi-to-pitch (loop for m from 60 to 72 collect m))
 
-;; loop in a list
-;; an octave transposition
+;; Loop in a list making an octave transposition
 (loop for i in '(60 61 62 63 64 65) collect (+ i 12))
 
+;; Converting midis to pitch
 (setf midis '(60 61 62 63 64 65 66 67 68 69 70))
 (loop for i in midis collect (midi-to-pitch (+ i 12)))
 
 ;; There a many keywords available for LOOP
-;; here each second number is taken
+;; here each second number is taken here counting up by 2
+;; resulting in a whole tone scale
 (loop for pc from 60 to 84 by 2 collect (midi-to-pitch pc))
 
-;; harmonic spectrum (hertz)
-(loop for i from 2 to 14 collect (hertz-to-pitch (* 23 i)))
+;; Harmonic spectrum (hertz) from the 2. to the 14. harmonic
+(loop for i from 2 to 14 collect (hertz-to-pitch (* 55 i)))
 
+;; loop variable running doen
 (loop for pc from 84 downto 60 by 4 
       collect (midi-to-pitch pc))
 
@@ -67,11 +69,18 @@ https://gigamonkeys.com/book/loop-for-black-belts.html
         ; number with 1.1 and collect its value in a list
       collect (hertz-to-pitch freq))
 
+; -----------------------------------------------------------
+; Exercise:
+; Make 24 random permutations of Steve Reich's
+; Piano Phase pattern with loop
+; https://share.google/Dc1KGzdzC9XjFq9U0
+; -----------------------------------------------------------
+
 ;; Loop with a termination condition
 (loop for x from 1 ; open loop
          for y = (* x x) ; calculation
          until (>= y 729); termination condition
-         finally (return (list x y))) ; x * x = y
+         finally (return (list x y))) ; return the last
 
 ;; Loop with until as termination condition
 (loop for x in '(1 2 3 4 5) ; loop with x in list
@@ -80,7 +89,7 @@ https://gigamonkeys.com/book/loop-for-black-belts.html
 
 ;; the same with while
 (loop for x in '(1 2 3 4 5)
-      while (< x 4) ; while x is smaller than 4
+      while (< x 5) ; while x is smaller than 5
         collect x)
 
 ;; a when conditional statement
@@ -91,7 +100,7 @@ https://gigamonkeys.com/book/loop-for-black-belts.html
 
 ;;; Remove all repetitions in a list
 
-;; a list with repetitions
+;; A list with repetitions
 (setf replst '(1 1 2 3 4 5 5 6 7 7 7 8))
 
 (loop with last = NIL
@@ -111,31 +120,31 @@ https://gigamonkeys.com/book/loop-for-black-belts.html
         ; At the end the result list 'reslis' is returned:
       finally (return reslis))
 
-;; if conditional in a loop
+;; IF conditional in a loop
 (loop repeat 10 ; repeat it 10 times
-       for x = (random 100) ; random numbers between 0 and 99
-       if (evenp x) ; when x is an even number
-         collect x into evens ; collect it into "evens"
-       else ; if not
-         collect x into odds ; collect it into "odds"
+      for x = (random 100) ; random numbers between 0 and 99
+      if (evenp x) ; when x is an even number
+        collect x into evens ; collect it into "evens"
+      else ; if not
+        collect x into odds ; collect it into "odds"
         ; at the end return a list of even and odd numbers
-       finally (return (list evens odds)))
+      finally (return (list evens odds)))
 
-;; nested loops
+;; Nested loops
 (loop for i from 1 to 4 
       collect
         ;; complete list is collected into resuls list
         ;; creating sublist
-  (loop for j from 0 to 4 
-        collect (+ i j)))
+        (loop for j from 0 to 4 
+              collect (+ i j)))
 ;; => ((1 2 3 4 5) (2 3 4 5 6) (3 4 5 6 7) (4 5 6 7 8))
 
-;; with append each new list is collected into the
+;; With APPEND each new list is collected into the
 ;; existing list not generating sublists
 (loop for i from 1 to 4 
       append
-  (loop for j from 0 to 4 
-        collect (+ i j)))
+        (loop for j from 0 to 4 
+              collect (+ i j)))
 ;; => (1 2 3 4 5 2 3 4 5 6 3 4 5 6 7 4 5 6 7 8)
 
 ;; Rearrange a nested list by taking each position in a 
@@ -157,3 +166,67 @@ https://gigamonkeys.com/book/loop-for-black-belts.html
 ;; OM Version of the same functionality
 ;; (Many functions in OM are made with the loop macro)
 (matrix-transpose lists)
+
+; -----------------------------------------------------------
+; Exercise:
+; 1. Make a list of 16 random melodies with 4 pitches
+; 2. Turn these chords into 4 voices from high to low
+; 3. Make OMN from these pitches with eigth note lengths
+; 4. Assign variables voc1 - voc4 to the voices 
+; 5. Preview the score as string quartet (instrument :sq)
+; -----------------------------------------------------------
+
+;;; ---------------------------------------------------------
+;;; (Older) Common Lisp Iteration Functions
+;;; ---------------------------------------------------------
+
+;;; dolist
+
+#|
+There are two older and therefore less commonly used 
+loop macros in LISP:
+DOLIST binds a variable to the elements of a list in order
+and stops in the end of the list.
+|#
+
+(dolist (x '(60 61 62 63)) (print (+ 12 x)))
+
+
+;; always returns NIL. Note that the value of x in the
+;; above example was never NIL: 
+;; the NIL below the 75 was the value that dolist returns.
+
+;;; ---------------------------------------------------------
+
+;;; dotimes
+
+;; iterates for i from 0 to n
+(dotimes (i 4) (print (* i i)))
+
+;;; ---------------------------------------------------------
+
+;;; mapcar
+
+#|
+Common Lisp also has several forms (functions and macros) for
+operating on the contents of lists. mapcar can be used to 
+process each element of a list one at a time to build up a 
+new list.
+The #' is a special way to pass a function as an argument 
+into a function. 
+The function must then take the same number of arguments as 
+there are lists:
+|#
+
+(mapcar #'+ '(1 2 3) '(4 5 6)) ; ⇒ (5 7 9)
+
+(mapcar #'> '(1 7 3) '(4 5 6)) ; ⇒ (nil t nil)
+
+;; Definingj an own function to process over a list
+(defun add2 (n)
+  "add 2." ; description
+  (+ 2 n))
+
+(mapcar #'add2 '(1 2 3)) ;  ⇒ (3 4 5)
+;; or with a loop
+(loop for i in '(1 2 3) collect (+ i 2)) ; => (3 4 5)

@@ -115,10 +115,8 @@ Instrument Layout Presets (layout-presets.pdf)
    :volume 100
    :pan 64
    :controllers (91 '(60))
-   )
-  )
+   )))
 
-(display-musicxml 'pierrot-ensemble))
 
 ;;; ---------------------------------------------------------
 
@@ -288,10 +286,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :volume 90
    :pan 95
    :controllers (91 '(60))
-   )
-  )
-
-(display-musicxml 'orchestral-classical))
+   )))
 
 ;;; ---------------------------------------------------------
 
@@ -452,10 +447,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :volume 100
    :pan 89
    :controllers (91 '(72))
-   )
-  )
-
-(display-musicxml 'percussion-ensemble))
+   )))
 
 ;;; ---------------------------------------------------------
 
@@ -532,9 +524,7 @@ Instrument Layout Presets (layout-presets.pdf)
 ;; channel 11 because channel 10 = percussion!
 
 (piano2-3-rh :omn piano2-3-rh :channel 12 :pan 96)
-(piano2-3-lh :omn piano2-3-lh :channel 13 :pan 96))
-
-(display-musicxml '12-hands))
+(piano2-3-lh :omn piano2-3-lh :channel 13 :pan 96)))
 
 ;;;---------------------------------------------------------
 
@@ -596,7 +586,4 @@ Instrument Layout Presets (layout-presets.pdf)
      :omn piano-lh2
      :channel 2
      :controllers (91 '(48))
-     ))
-
-  (display-musicxml 'piano))
-
+     )))

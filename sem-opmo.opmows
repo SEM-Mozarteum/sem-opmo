@@ -3,7 +3,7 @@
 )
 
 ("workspace-view/layout-ratios"
- (1 (OM-CAPI::MAIN 335 NIL 854) (OM-CAPI::EDITOR-AND-LISTENER-LAYOUT 1098 NIL 141))
+ (1 (OM-CAPI::MAIN 335 NIL 869) (OM-CAPI::EDITOR-AND-LISTENER-LAYOUT 1121 NIL 141))
 )
 
 ("workspace-view/history"
@@ -15,7 +15,7 @@
 )
 
 ("workspace-view/current"
- "Exercises/exercise-spectral-solution2.opmo"
+ "04-Score/01-score.opmo"
 )
 
 ("project/layout"
@@ -23,6 +23,6 @@
 )
 
 ("workspace-view/navigator-display-states"
- ((:USER-LIBRARIES NIL NIL NIL) (:USER-MEDIA NIL NIL NIL) (:USER-DOCUMENTS (#P"/Users/bornhoeft/Documents/code/github/sem-opmo/02-Pitch/" #P"/Users/bornhoeft/Documents/code/github/sem-opmo/01-Basics/") #P"/Users/bornhoeft/Documents/code/github/sem-opmo/01-Basics/04-Lisp.opmo" 0) (:USER-SCORES NIL NIL 0) (:USER-WORKSPACE NIL #P"/Users/bornhoeft/Documents/code/github/sem-opmo/01-Basics/" 0))
+ ((:USER-LIBRARIES NIL NIL NIL) (:USER-MEDIA NIL NIL NIL) (:USER-DOCUMENTS (#P"/Users/bornhoeft/Documents/code/github/sem-opmo/02-Pitch/" #P"/Users/bornhoeft/Documents/code/github/sem-opmo/01-Basics/") #P"/Users/bornhoeft/Documents/code/github/sem-opmo/01-Basics/04-Lisp.opmo" 0) (:USER-SCORES NIL NIL 0) (:USER-WORKSPACE (#P"/Users/bornhoeft/Documents/code/github/sem-opmo/04-Score/") #P"/Users/bornhoeft/Documents/code/github/sem-opmo/04-Score/01-score.opmo" 0))
 )
 

@@ -28,7 +28,12 @@ or atom.
 ;; the second with the second number, etc.
 (gen-repeat '(2 3) '((c4 g4) (d4 a4)))
 
-;;; ---------------------------------------------------------
+; -----------------------------------------------------------
+; Exercise:
+; Create 24 repetitions of  Steve Reich's
+; Piano Phase pattern:
+; https://share.google/Dc1KGzdzC9XjFq9U0
+; -----------------------------------------------------------
 
 ;;; gen-repeat-seq
 
@@ -58,8 +63,6 @@ or atom.
                :seq 3)
 ;; One of the occurences fs3 a4 fs3 is deleted
 
-;;; ---------------------------------------------------------
-
 ;;; gen-loop
 
 
@@ -76,24 +79,24 @@ or atom.
               :length '(1/16)
               :span :pitch) :seed 123)
 
-;;; ---------------------------------------------------------
+; -----------------------------------------------------------
+; Exercise:
+; Make 24 random permutations of Steve Reich's
+; Piano Phase pattern:
+; https://share.google/Dc1KGzdzC9XjFq9U0
+; -----------------------------------------------------------
 
 ;;; assign-variable
 
 ;; Display with cmd-2
 (setf ord-random
-      (rnd-order ; by pitch
-       (gen-loop 4 ;; measures repeated 4 times
-        (rnd-order ; by length
-         ;; 2 identical measures randomly ordered
-         '((-h.. e c4 mf fs4 f e4 mf e4 p ds4 d4 q cs4)
-           (-h.. e c4 mf fs4 f e4 mf e4 p ds4 d4 q cs4))
+       (gen-loop 6 ;; measures repeated 4 times
+        (rnd-order ; by length    
+         '(-h.. e c4 mf fs4 f e4 mf -e a4 p eb4 d4 q db4)
          ;; 4 voices of 2 measure are randomly ordered
-         ;; by its lengths        ;
-         :type :length))
-       ;; and then the pitches of each voice
-       ;; are randomly ordered as well
-       :type :pitch :seed 2358))
+         ;; by its lengths
+         :type :length)
+        :seed 234))
 
 ;; The function assign-variable set several sucessive
 ;; items in a list to numbered variables. The starting
@@ -105,7 +108,8 @@ or atom.
 (def-score random-measures
     (:key-signature '(c maj)
      :time-signature '(4 4)
-     :tempo 80) 
+     :tempo 80)
+ 
   (violin1
    :omn inst1
    :sound 'gm 
@@ -116,18 +120,26 @@ or atom.
    :sound 'gm 
    :program 'violin)
   
-  (viola
+  (viola1
    :omn inst3
    :sound 'gm 
    :program 'viola)
   
-  (violoncello
+  (viola2
    :omn inst4
+   :sound 'gm 
+   :program 'viola)
+  
+  (violoncello1
+   :omn inst5
+   :sound 'gm
+   :program 'cello)
+
+  (violoncello2
+   :omn inst6
    :sound 'gm
    :program 'cello)
   )
-
-(display-musicxml 'random-measures)
 
 ;;; ---------------------------------------------------------
 ;;; Common Lisp Iteration Functions

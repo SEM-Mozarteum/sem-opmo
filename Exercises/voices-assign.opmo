@@ -1,0 +1,18 @@
+(setf melodies (loop repeat 16 collect
+      (integer-to-pitch (rndn 4 -2 14))))
+
+(setf vocs
+      (matrix-transpose melodies))
+
+(setf voc
+      (make-omn
+       :pitch vocs
+       :length '(e)
+       :span :pitch))
+
+(assign-variable 'voc voc)
+
+(ps 'gm
+ :sq (list voc1 voc2 voc3 voc4)
+ :key-signature 'chromatic
+ :tempo 60)
