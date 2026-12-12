@@ -56,16 +56,20 @@ Instrument Layout Presets (layout-presets.pdf)
               (piano-layout 'piano-rh 'piano-lh
                             :name "Piano" 
                             :abbr "Pno")))
+
+(vibra 
+   :omn part1 
+   :channel 1 
+   :sound 'gm 
+   :program 'vibraphone) 
   
-  (flute
-   :omn flute
-   :channel 1
-   :sound 'gm
-   :program 'flute
-   :volume 95
-   :pan 70
-   :controllers (91 '(52))
-   )
+  (flute ; name of the system
+   :omn flute ; omn
+   :channel 1 ; midi channel
+   :sound 'gm ; midi (playback) system
+   :program 'flute ; instrument name
+   :volume 95 ; max midi velocity
+   :pan 70) ; panorama: 0 is left, 64 centre, and 127 right
   
   (clarinet
    :omn clarinet
@@ -73,9 +77,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'clarinet
    :volume 95
-   :pan 60
-   :controllers (91 '(57))
-   )
+   :pan 60)
 
   (violin
    :omn violin
@@ -83,9 +85,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'string-ensemble-1
    :volume 100
-   :pan 16
-   :controllers (91 '(48))
-   )
+   :pan 16)
 
   (violoncello
    :omn violoncello
@@ -93,9 +93,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'string-ensemble-1
    :volume 90
-   :pan 95
-   :controllers (91 '(60))
-   )
+   :pan 95)
 
   (piano-rh
    :omn piano-rh
@@ -103,9 +101,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'acoustic-grand-piano
    :volume 100
-   :pan 64
-   :controllers (91 '(60))
-   )
+   :pan 64)
 
   (piano-lh
    :omn piano-lh
@@ -113,10 +109,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'acoustic-grand-piano
    :volume 100
-   :pan 64
-   :controllers (91 '(60))
-   )))
-
+   :pan 64)))
 
 ;;; ---------------------------------------------------------
 
@@ -174,9 +167,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'flute
    :volume 95
-   :pan 70
-   :controllers (91 '(52))
-   )
+   :pan 70)
   
   (oboes
    :omn oboes
@@ -184,9 +175,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'oboe
    :volume 95
-   :pan 54
-   :controllers (91 '(55))
-   )
+   :pan 54)
   
   (clarinets
    :omn clarinets
@@ -194,9 +183,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'clarinet
    :volume 95
-   :pan 60
-   :controllers (91 '(57))
-   )
+   :pan 60)
   
   (bassoons
    :omn bassoons
@@ -204,9 +191,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'bassoon
    :volume 95
-   :pan 70
-   :controllers (91 '(57))
-   )
+   :pan 70)
   
   (horns
    :omn horns
@@ -214,9 +199,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'french-horn
    :volume 105
-   :pan 46
-   :controllers (91 '(62))
-   )
+   :pan 46)
   
   (trumpets
    :omn trumpets
@@ -224,9 +207,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'trumpet
    :volume 105
-   :pan 81
-   :controllers (91 '(62))
-   )
+   :pan 81)
   
   (timpani
    :omn timpani
@@ -234,9 +215,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'timpani
    :volume 100
-   :pan 89
-   :controllers (91 '(72))
-   )
+   :pan 89)
   
   (violin1
    :omn violin1
@@ -244,9 +223,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'string-ensemble-1
    :volume 100
-   :pan 16
-   :controllers (91 '(48))
-   )
+   :pan 16)
   
   (violin2
    :omn violin2
@@ -254,9 +231,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'string-ensemble-1
    :volume 95
-   :pan 111
-   :controllers (91 '(48))
-   )
+   :pan 111)
   
   (viola
    :omn viola
@@ -264,9 +239,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'string-ensemble-1
    :volume 90
-   :pan 32
-   :controllers (91 '(60))
-   )
+   :pan 32)
   
   (violoncello
    :omn violoncello
@@ -274,9 +247,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'string-ensemble-1
    :volume 90
-   :pan 95
-   :controllers (91 '(60))
-   )
+   :pan 95)
   
   (contrabass
    :omn contrabass
@@ -284,9 +255,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'string-ensemble-1
    :volume 90
-   :pan 95
-   :controllers (91 '(60))
-   )))
+   :pan 95)))
 
 ;;; ---------------------------------------------------------
 
@@ -345,9 +314,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 0
    :volume 100
-   :pan 64
-   :controllers (91 '(72))
-   )
+   :pan 64)
   
   (tenors
    :omn tenors
@@ -355,9 +322,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 0
    :volume 100
-   :pan 64
-   :controllers (91 '(72))
-   )
+   :pan 64)
   
   (basses
    :omn basses
@@ -365,9 +330,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 0
    :volume 100
-   :pan 64
-   :controllers (91 '(72))
-   )
+   :pan 64)
   
   (cymbals
    :omn cymbals
@@ -375,9 +338,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 0
    :volume 100
-   :pan 64
-   :controllers (91 '(72))
-   )
+   :pan 64)
   
   (xylophone
    :omn xylophone
@@ -385,9 +346,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'xylophone
    :volume 100
-   :pan 77
-   :controllers (91 '(72))
-   )
+   :pan 77)
   
   (chimes
    :omn chimes
@@ -395,9 +354,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'tubular-bells
    :volume 100
-   :pan 37
-   :controllers (91 '(72))
-   )
+   :pan 37)
   
   (vibraphone1
    :omn vibraphone1
@@ -405,9 +362,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'vibraphone
    :volume 100
-   :pan 90
-   :controllers (91 '(72))
-   )
+   :pan 90)
   
   (vibraphone2
    :omn vibraphone2
@@ -415,9 +370,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'vibraphone
    :volume 100
-   :pan 90
-   :controllers (91 '(72))
-   )
+   :pan 90)
 
   (marimba1
    :omn marimba1
@@ -425,9 +378,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'marimba
    :volume 100
-   :pan 77
-   :controllers (91 '(72))
-   )
+   :pan 77)
   
   (marimba2
    :omn marimba2
@@ -435,9 +386,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'marimba
    :volume 100
-   :pan 77
-   :controllers (91 '(72))
-   )
+   :pan 77)
 
   (timpani
    :omn timpani
@@ -445,9 +394,7 @@ Instrument Layout Presets (layout-presets.pdf)
    :sound 'gm
    :program 'timpani
    :volume 100
-   :pan 89
-   :controllers (91 '(72))
-   )))
+   :pan 89)))
 
 ;;; ---------------------------------------------------------
 
@@ -562,9 +509,7 @@ Instrument Layout Presets (layout-presets.pdf)
      :sound 'gm
      :program 'acoustic-grand-piano
      :volume 100
-     :pan 64
-     :controllers (91 '(48))
-     )
+     :pan 64)
 
     (piano-rh2
      :omn piano-rh2
@@ -572,18 +517,12 @@ Instrument Layout Presets (layout-presets.pdf)
      :sound 'gm
      :program 'acoustic-grand-piano
      :volume 100
-     :pan 64
-     :controllers (91 '(48))
-     )
+     :pan 64)
 
     (piano-lh1
      :omn piano-lh1
-     :channel 2
-     :controllers (91 '(48))
-     )
+     :channel 2)
 
     (piano-lh2
      :omn piano-lh2
-     :channel 2
-     :controllers (91 '(48))
-     )))
+     :channel 2)))
