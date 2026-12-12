@@ -244,3 +244,6 @@ given n (number) of unique items from a sequence.
 ;; numbers too low to reach the sum
 (rnd-sum-to-size 17 7 '(1 2))
 ;; => (find-sum '(3 3 3 2 2 1 3))
+
+
+(setf mat4(pitch-transpose 6 (gen-retrograde mat2) :omn t))
