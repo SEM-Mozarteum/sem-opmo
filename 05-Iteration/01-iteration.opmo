@@ -12,7 +12,7 @@
 ;;; gen-repeat
 
 ;; This function returns any number of repeats of a list 
-or atom.
+;; or atom.
 
 (gen-repeat 3 'c4)
 
@@ -31,7 +31,7 @@ or atom.
 ; -----------------------------------------------------------
 ; Exercise:
 ; Create 24 repetitions of Steve Reich's
-; Piano Phase pattern:
+; Piano Phase pattern in one voice:
 ; https://share.google/Dc1KGzdzC9XjFq9U0
 ; -----------------------------------------------------------
 
@@ -65,19 +65,17 @@ or atom.
 
 ;;; gen-loop
 
-
 ;; This function can be  used to execute a form multiple times. 
 ;; It's a very useful function when creating variations from 
 ;; a single single process that has a randomising element. 
 
 (setf scale '(c4 cs4 d4 eb4 g4 c5))
 
-
 ;; 5 voices with gen-repeat, evaluate cmd-2
 (gen-loop 10 (make-omn
               :pitch (gen-repeat-seq 120 1 10 scale)
               :length '(1/16)
-              :span :pitch) :seed 123)
+              :span :pitch) :seed 123))
 
 ; -----------------------------------------------------------
 ; Exercise:
@@ -93,7 +91,7 @@ or atom.
        (gen-loop 6 ;; measures repeated 4 times
         (rnd-order ; by length    
          '(-h.. e c4 mf fs4 f e4 mf -e a4 p eb4 d4 q db4)
-         ;; 4 voices of 2 measure are randomly ordered
+         ;; 6 voices of 2 measure are randomly ordered
          ;; by its lengths
          :type :length)
         :seed 234))

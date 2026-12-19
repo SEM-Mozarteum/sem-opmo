@@ -215,8 +215,6 @@ of the individual parts in the score. (See "layout" and
 (musicxml-to-editor)
 
 ;;; ---------------------------------------------------------
-;;; START HERE ON 17.12.2026
-;;; ---------------------------------------------------------
 
 ;;; TIME-SIGNATURE
 

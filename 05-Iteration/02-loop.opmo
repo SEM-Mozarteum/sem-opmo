@@ -45,7 +45,7 @@ https://gigamonkeys.com/book/loop-for-black-belts.html
 (midi-to-pitch (loop for m from 60 to 72 collect m))
 
 ;; Loop in a list making an octave transposition
-(loop for i in '(60 61 62 63 64 65) collect (+ i 12))
+(loop for i in '(60 61 62 63 64 65) collect (+ i (rndn 1 -1 2)))
 
 ;; Converting midis to pitch
 (setf midis '(60 61 62 63 64 65 66 67 68 69 70))
@@ -59,7 +59,7 @@ https://gigamonkeys.com/book/loop-for-black-belts.html
 ;; Harmonic spectrum (hertz) from the 2. to the 14. harmonic
 (loop for i from 2 to 14 collect (hertz-to-pitch (* 55 i)))
 
-;; loop variable running doen
+;; loop variable running down
 (loop for pc from 84 downto 60 by 4 
       collect (midi-to-pitch pc))
 

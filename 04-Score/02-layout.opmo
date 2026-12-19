@@ -46,7 +46,8 @@ Instrument Layout Presets (layout-presets.pdf)
                              :abbr "Fl")
                (clarinet-layout 'clarinet
                                 :name "Clarinet" 
-                                :abbr "Cl")
+                                :abbr "Cl"))
+              (bracket-group
                (violin-layout 'violin
                               :name "Violin" 
                               :abbr "Vn")
